@@ -1,3 +1,8 @@
+# R/modelterms.R
+
+`%||%` <- function(x, y) if (is.null(x)) y else x
+
+
 #' Coerce, Inspect, Filter, and Match Model Terms and Labels
 #'
 #' @description
@@ -130,28 +135,17 @@
 #' get_variables(fml, raw = TRUE, by.term = TRUE)
 #'
 #' # Subsetting, filtering, and modifying response/intercept
-#' fml |> filter_terms("log(x2):x1")
-#' fml |> filter_terms(order = 1) |> get_labels()
-#' fml |> filter_terms(require = "x2", remove = "x1", raw = TRUE) |> get_labels()
-#' fml |> filter_terms(drop = "log(x2):x1", response = FALSE)
-#' fml |> filter_terms(order = 1, response = "yhat", intercept = FALSE)
+#' filter_terms(fml, "log(x2):x1")
+#' get_labels(filter_terms(fml, order = 1))
+#' get_labels(filter_terms(fml, require = "x2", remove = "x1", raw = TRUE))
+#' filter_terms(fml, drop = "log(x2):x1", response = FALSE)
+#' filter_terms(fml, order = 1, response = "yhat", intercept = FALSE)
 #'
 #' # Order-invariant label matching
 #' match_labels(c("x1", "log(x2):x1", "I(x2 * x1)"), fml, nomatch = "pass")
 #' @name modelterms
 NULL
 
-
-# global helpers
-
-`%||%` <- function(x, y) if (is.null(x)) y else x
-
-add_s <- function(n, noun, suffix = "s") {
-  paste0(n, " ", noun, if (is.numeric(n) && n != 1L) suffix)
-}
-
-
-# local helpers
 
 is_strict_label <- function(str) {
   if (is.na(str) || !nzchar(trimws(str))) return(FALSE)
@@ -169,11 +163,6 @@ is_strict_label <- function(str) {
 }
 
 
-try_terms <- function(x, ...) {
-  tryCatch(as_terms(x, ...), error = function(e) NULL)
-}
-
-
 format_labels <- function(x, ...) {
   if (!is.character(x)) {
     vlist <- get_variables(x, raw = FALSE, by.term = TRUE, ...)
@@ -185,7 +174,7 @@ format_labels <- function(x, ...) {
   if (length(x) == 0L) return(character(0L))
   unname(vapply(x, function(lab) {
     if (!is_strict_label(lab)) return(NA_character_)
-    obj <- try_terms(lab)
+    obj <- tryCatch(as_terms(lab), error = function(e) NULL)
     if (is.null(obj)) return(NA_character_)
     vars <- sort.int(get_variables(obj, raw = FALSE))
     if (length(vars) == 0L) return(NA_character_)
@@ -193,8 +182,6 @@ format_labels <- function(x, ...) {
   }, character(1L)))
 }
 
-
-# exports
 
 #' @rdname modelterms
 #' @export
@@ -373,9 +360,10 @@ match_labels <- function(
   if (nomatch != "pass" && anyNA(out)) {
     ng <- is.na(out)
     if (nomatch == "fail") {
+      n_ng <- sum(ng)
       stop(
-        add_s(sum(ng), "invalid label"), " found: ",
-        paste0(xlabs[ng], collapse = ", "),
+        n_ng, if (n_ng == 1L) " invalid label" else " invalid labels",
+        " found: ", paste0(xlabs[ng], collapse = ", "),
         call. = FALSE
       )
     }

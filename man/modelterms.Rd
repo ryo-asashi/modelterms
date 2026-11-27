@@ -108,15 +108,15 @@ each term label to its constituent variables.}
 }
 \value{
 \itemize{
-  \item \code{as_terms()}, \code{filter_terms()}: a \code{\link[stats]{terms}} object.
-  \item \code{get_labels()}, \code{match_labels()}: a character vector (named by input
-    labels in \code{match_labels()} when \code{use.names = TRUE}).
-  \item \code{get_order()}: an integer vector of term orders (named when \code{use.names = TRUE}).
-  \item \code{get_variables()}: a character vector (when \code{by.term = FALSE}) or
-    a named list of character vectors (when \code{by.term = TRUE}).
-  \item \code{get_response()}: a character string (when \code{raw = FALSE}), a character
-    vector of variable names (when \code{raw = TRUE}), or \code{NULL} if no response exists.
-  \item \code{has_response()}, \code{has_intercept()}: a scalar logical (\code{TRUE} or \code{FALSE}).
+\item \code{as_terms()}, \code{filter_terms()}: a \code{\link[stats]{terms}} object.
+\item \code{get_labels()}, \code{match_labels()}: a character vector (named by input
+labels in \code{match_labels()} when \code{use.names = TRUE}).
+\item \code{get_order()}: an integer vector of term orders (named when \code{use.names = TRUE}).
+\item \code{get_variables()}: a character vector (when \code{by.term = FALSE}) or
+a named list of character vectors (when \code{by.term = TRUE}).
+\item \code{get_response()}: a character string (when \code{raw = FALSE}), a character
+vector of variable names (when \code{raw = TRUE}), or \code{NULL} if no response exists.
+\item \code{has_response()}, \code{has_intercept()}: a scalar logical (\code{TRUE} or \code{FALSE}).
 }
 }
 \description{
@@ -129,15 +129,15 @@ vectors of term labels.
 For a model formula such as \code{y ~ x1 + log(x2) + x1:log(x2) + I(x1 * x2)},
 this package distinguishes three structural levels:
 \enumerate{
-  \item \strong{Term Labels} (\code{get_labels(x)}):
-    The individual additive components of the model:
-    \code{c("x1", "log(x2)", "x1:log(x2)", "I(x1 * x2)")}.
-  \item \strong{Model Variables} (\code{get_variables(x, raw = FALSE)}):
-    The distinct predictor expressions forming the terms (rows of the \code{"factors"} matrix):
-    \code{c("x1", "log(x2)", "I(x1 * x2)")}.
-  \item \strong{Raw Variables} (\code{get_variables(x, raw = TRUE)}):
-    The underlying column names required in \code{data}:
-    \code{c("x1", "x2")}.
+\item \strong{Term Labels} (\code{get_labels(x)}):
+The individual additive components of the model:
+\code{c("x1", "log(x2)", "x1:log(x2)", "I(x1 * x2)")}.
+\item \strong{Model Variables} (\code{get_variables(x, raw = FALSE)}):
+The distinct predictor expressions forming the terms (rows of the \code{"factors"} matrix):
+\code{c("x1", "log(x2)", "I(x1 * x2)")}.
+\item \strong{Raw Variables} (\code{get_variables(x, raw = TRUE)}):
+The underlying column names required in \code{data}:
+\code{c("x1", "x2")}.
 }
 }
 
@@ -145,18 +145,18 @@ this package distinguishes three structural levels:
 When \code{x} is a character vector, \code{as_terms()} distinguishes between
 a vector of strict term labels and a length-1 formula shorthand:
 \itemize{
-  \item \strong{Strict Term Labels (\code{character(n)})}: If every element (excluding
-    intercept tokens like \code{"1"} or \code{"-1"}) represents strictly a single valid
-    term (e.g., \code{c("b:a", "a", "I(x^2)")}), input order and exact interaction notation
-    (\code{"b:a"}) are preserved by default (\code{keep.order = TRUE}).
-  \item \strong{Length-1 Formula Shorthand (\code{character(1)})}: If \code{x} is a single
-    string containing formula operators or \code{.} (e.g., \code{".^2"}, \code{"."},
-    or \code{"a * b + c + 1"}), it is expanded as a right-hand side formula expression
-    (using \code{data} if needed) and sorted by interaction order by default
-    (\code{keep.order = FALSE}).
-  \item \strong{Invalid Mixed Vectors (\code{length(x) >= 2})}: If \code{x} has length 2 or
-    more and contains any non-single-term expression (such as \code{c("a * b", "c")} or
-    \code{c(".", "a")}), an informative error is thrown.
+\item \strong{Strict Term Labels (\code{character(n)})}: If every element (excluding
+intercept tokens like \code{"1"} or \code{"-1"}) represents strictly a single valid
+term (e.g., \code{c("b:a", "a", "I(x^2)")}), input order and exact interaction notation
+(\code{"b:a"}) are preserved by default (\code{keep.order = TRUE}).
+\item \strong{Length-1 Formula Shorthand (\code{character(1)})}: If \code{x} is a single
+string containing formula operators or \code{.} (e.g., \code{".^2"}, \code{"."},
+or \code{"a * b + c + 1"}), it is expanded as a right-hand side formula expression
+(using \code{data} if needed) and sorted by interaction order by default
+(\code{keep.order = FALSE}).
+\item \strong{Invalid Mixed Vectors (\code{length(x) >= 2})}: If \code{x} has length 2 or
+more and contains any non-single-term expression (such as \code{c("a * b", "c")} or
+\code{c(".", "a")}), an informative error is thrown.
 }
 }
 
@@ -164,15 +164,15 @@ a vector of strict term labels and a length-1 formula shorthand:
 \code{filter_terms()} serves as a declarative, crash-safe replacement for
 \code{\link[stats]{drop.terms}}, \code{\link[stats]{delete.response}}, and \code{[.terms}:
 \itemize{
-  \item \strong{Direct Subsetting}: Pass character labels or integer indices to \code{keep}
-    (the second argument) or \code{drop} to extract or exclude specific terms (order-invariantly)
-    while preserving the intercept and response.
-  \item \strong{Structural Filtering}: Use \code{order}, \code{require}, and \code{remove}
-    to filter terms by interaction order or constituent variables.
-  \item \strong{Response & Intercept Control}: In both \code{as_terms()} and
-    \code{filter_terms()}, set \code{response = FALSE} to remove the response variable
-    (like \code{stats::delete.response(x)}), pass a new variable name to replace it, or set
-    \code{intercept = TRUE} / \code{FALSE} without crashing even when all predictor terms are dropped.
+\item \strong{Direct Subsetting}: Pass character labels or integer indices to \code{keep}
+(the second argument) or \code{drop} to extract or exclude specific terms (order-invariantly)
+while preserving the intercept and response.
+\item \strong{Structural Filtering}: Use \code{order}, \code{require}, and \code{remove}
+to filter terms by interaction order or constituent variables.
+\item \strong{Response & Intercept Control}: In both \code{as_terms()} and
+\code{filter_terms()}, set \code{response = FALSE} to remove the response variable
+(like \code{stats::delete.response(x)}), pass a new variable name to replace it, or set
+\code{intercept = TRUE} / \code{FALSE} without crashing even when all predictor terms are dropped.
 }
 }
 }
@@ -195,11 +195,11 @@ get_variables(fml, raw = TRUE)
 get_variables(fml, raw = TRUE, by.term = TRUE)
 
 # Subsetting, filtering, and modifying response/intercept
-fml |> filter_terms("log(x2):x1")
-fml |> filter_terms(order = 1) |> get_labels()
-fml |> filter_terms(require = "x2", remove = "x1", raw = TRUE) |> get_labels()
-fml |> filter_terms(drop = "log(x2):x1", response = FALSE)
-fml |> filter_terms(order = 1, response = "yhat", intercept = FALSE)
+filter_terms(fml, "log(x2):x1")
+get_labels(filter_terms(fml, order = 1))
+get_labels(filter_terms(fml, require = "x2", remove = "x1", raw = TRUE))
+filter_terms(fml, drop = "log(x2):x1", response = FALSE)
+filter_terms(fml, order = 1, response = "yhat", intercept = FALSE)
 
 # Order-invariant label matching
 match_labels(c("x1", "log(x2):x1", "I(x2 * x1)"), fml, nomatch = "pass")
