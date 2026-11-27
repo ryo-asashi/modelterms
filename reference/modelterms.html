@@ -22,7 +22,7 @@ img {
 
     <a class="navbar-brand me-2" href="../index.html">modelterms</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -193,12 +193,12 @@ each term label to its constituent variables.</p></dd>
 
 <ul><li><p><code>as_terms()</code>, <code>filter_terms()</code>: a <code><a href="https://rdrr.io/r/stats/terms.html" class="external-link">terms</a></code> object.</p></li>
 <li><p><code>get_labels()</code>, <code>match_labels()</code>: a character vector (named by input
-    labels in <code>match_labels()</code> when <code>use.names = TRUE</code>).</p></li>
+labels in <code>match_labels()</code> when <code>use.names = TRUE</code>).</p></li>
 <li><p><code>get_order()</code>: an integer vector of term orders (named when <code>use.names = TRUE</code>).</p></li>
 <li><p><code>get_variables()</code>: a character vector (when <code>by.term = FALSE</code>) or
-    a named list of character vectors (when <code>by.term = TRUE</code>).</p></li>
+a named list of character vectors (when <code>by.term = TRUE</code>).</p></li>
 <li><p><code>get_response()</code>: a character string (when <code>raw = FALSE</code>), a character
-    vector of variable names (when <code>raw = TRUE</code>), or <code>NULL</code> if no response exists.</p></li>
+vector of variable names (when <code>raw = TRUE</code>), or <code>NULL</code> if no response exists.</p></li>
 <li><p><code>has_response()</code>, <code>has_intercept()</code>: a scalar logical (<code>TRUE</code> or <code>FALSE</code>).</p></li>
 </ul></div>
     <div class="section level2">
@@ -208,45 +208,45 @@ each term label to its constituent variables.</p></dd>
 <h3 id="three-levels-of-model-components">Three Levels of Model Components<a class="anchor" aria-label="anchor" href="#three-levels-of-model-components"></a></h3>
 <p>For a model formula such as <code>y ~ x1 + log(x2) + x1:log(x2) + I(x1 * x2)</code>,
 this package distinguishes three structural levels:</p><ol><li><p><strong>Term Labels</strong> (<code>get_labels(x)</code>):
-    The individual additive components of the model:
-    <code>c("x1", "log(x2)", "x1:log(x2)", "I(x1 * x2)")</code>.</p></li>
+The individual additive components of the model:
+<code>c("x1", "log(x2)", "x1:log(x2)", "I(x1 * x2)")</code>.</p></li>
 <li><p><strong>Model Variables</strong> (<code>get_variables(x, raw = FALSE)</code>):
-    The distinct predictor expressions forming the terms (rows of the <code>"factors"</code> matrix):
-    <code>c("x1", "log(x2)", "I(x1 * x2)")</code>.</p></li>
+The distinct predictor expressions forming the terms (rows of the <code>"factors"</code> matrix):
+<code>c("x1", "log(x2)", "I(x1 * x2)")</code>.</p></li>
 <li><p><strong>Raw Variables</strong> (<code>get_variables(x, raw = TRUE)</code>):
-    The underlying column names required in <code>data</code>:
-    <code>c("x1", "x2")</code>.</p></li>
+The underlying column names required in <code>data</code>:
+<code>c("x1", "x2")</code>.</p></li>
 </ol></div>
 
 <div class="section">
 <h3 id="character-input-rules-in-as-terms-">Character Input Rules in <code>as_terms()</code><a class="anchor" aria-label="anchor" href="#character-input-rules-in-as-terms-"></a></h3>
 <p>When <code>x</code> is a character vector, <code>as_terms()</code> distinguishes between
 a vector of strict term labels and a length-1 formula shorthand:</p><ul><li><p><strong>Strict Term Labels (<code>character(n)</code>)</strong>: If every element (excluding
-    intercept tokens like <code>"1"</code> or <code>"-1"</code>) represents strictly a single valid
-    term (e.g., <code>c("b:a", "a", "I(x^2)")</code>), input order and exact interaction notation
-    (<code>"b:a"</code>) are preserved by default (<code>keep.order = TRUE</code>).</p></li>
+intercept tokens like <code>"1"</code> or <code>"-1"</code>) represents strictly a single valid
+term (e.g., <code>c("b:a", "a", "I(x^2)")</code>), input order and exact interaction notation
+(<code>"b:a"</code>) are preserved by default (<code>keep.order = TRUE</code>).</p></li>
 <li><p><strong>Length-1 Formula Shorthand (<code>character(1)</code>)</strong>: If <code>x</code> is a single
-    string containing formula operators or <code>.</code> (e.g., <code>".^2"</code>, <code>"."</code>,
-    or <code>"a * b + c + 1"</code>), it is expanded as a right-hand side formula expression
-    (using <code>data</code> if needed) and sorted by interaction order by default
-    (<code>keep.order = FALSE</code>).</p></li>
+string containing formula operators or <code>.</code> (e.g., <code>".^2"</code>, <code>"."</code>,
+or <code>"a * b + c + 1"</code>), it is expanded as a right-hand side formula expression
+(using <code>data</code> if needed) and sorted by interaction order by default
+(<code>keep.order = FALSE</code>).</p></li>
 <li><p><strong>Invalid Mixed Vectors (<code>length(x) &gt;= 2</code>)</strong>: If <code>x</code> has length 2 or
-    more and contains any non-single-term expression (such as <code>c("a * b", "c")</code> or
-    <code>c(".", "a")</code>), an informative error is thrown.</p></li>
+more and contains any non-single-term expression (such as <code>c("a * b", "c")</code> or
+<code>c(".", "a")</code>), an informative error is thrown.</p></li>
 </ul></div>
 
 <div class="section">
 <h3 id="subsetting-and-filtering-with-filter-terms-">Subsetting and Filtering with <code>filter_terms()</code><a class="anchor" aria-label="anchor" href="#subsetting-and-filtering-with-filter-terms-"></a></h3>
 <p><code>filter_terms()</code> serves as a declarative, crash-safe replacement for
 <code><a href="https://rdrr.io/r/stats/delete.response.html" class="external-link">drop.terms</a></code>, <code><a href="https://rdrr.io/r/stats/delete.response.html" class="external-link">delete.response</a></code>, and <code>[.terms</code>:</p><ul><li><p><strong>Direct Subsetting</strong>: Pass character labels or integer indices to <code>keep</code>
-    (the second argument) or <code>drop</code> to extract or exclude specific terms (order-invariantly)
-    while preserving the intercept and response.</p></li>
+(the second argument) or <code>drop</code> to extract or exclude specific terms (order-invariantly)
+while preserving the intercept and response.</p></li>
 <li><p><strong>Structural Filtering</strong>: Use <code>order</code>, <code>require</code>, and <code>remove</code>
-    to filter terms by interaction order or constituent variables.</p></li>
+to filter terms by interaction order or constituent variables.</p></li>
 <li><p><strong>Response &amp; Intercept Control</strong>: In both <code>as_terms()</code> and
-    <code>filter_terms()</code>, set <code>response = FALSE</code> to remove the response variable
-    (like <code>stats::delete.response(x)</code>), pass a new variable name to replace it, or set
-    <code>intercept = TRUE</code> / <code>FALSE</code> without crashing even when all predictor terms are dropped.</p></li>
+<code>filter_terms()</code>, set <code>response = FALSE</code> to remove the response variable
+(like <code>stats::delete.response(x)</code>), pass a new variable name to replace it, or set
+<code>intercept = TRUE</code> / <code>FALSE</code> without crashing even when all predictor terms are dropped.</p></li>
 </ul></div>
 
     </div>
@@ -292,7 +292,7 @@ a vector of strict term labels and a length-1 formula shorthand:</p><ul><li><p><
 <span class="r-out co"><span class="r-pr">#&gt;</span> </span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Subsetting, filtering, and modifying response/intercept</span></span></span>
-<span class="r-in"><span><span class="va">fml</span> <span class="op">|&gt;</span> <span class="fu">filter_terms</span><span class="op">(</span><span class="st">"log(x2):x1"</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, <span class="st">"log(x2):x1"</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> log(y) ~ 1 + x1:log(x2)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"variables")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> list(log(y), x1, log(x2))</span>
@@ -310,12 +310,12 @@ a vector of strict term labels and a length-1 formula shorthand:</p><ul><li><p><
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"response")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,".Environment")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x64439e49ac28&gt;</span>
-<span class="r-in"><span><span class="va">fml</span> <span class="op">|&gt;</span> <span class="fu">filter_terms</span><span class="op">(</span>order <span class="op">=</span> <span class="fl">1</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">get_labels</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c867388540&gt;</span>
+<span class="r-in"><span><span class="fu">get_labels</span><span class="op">(</span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, order <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "x1"         "log(x2)"    "I(x1 * x2)"</span>
-<span class="r-in"><span><span class="va">fml</span> <span class="op">|&gt;</span> <span class="fu">filter_terms</span><span class="op">(</span>require <span class="op">=</span> <span class="st">"x2"</span>, remove <span class="op">=</span> <span class="st">"x1"</span>, raw <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span> <span class="op">|&gt;</span> <span class="fu">get_labels</span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">get_labels</span><span class="op">(</span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, require <span class="op">=</span> <span class="st">"x2"</span>, remove <span class="op">=</span> <span class="st">"x1"</span>, raw <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "log(x2)"</span>
-<span class="r-in"><span><span class="va">fml</span> <span class="op">|&gt;</span> <span class="fu">filter_terms</span><span class="op">(</span>drop <span class="op">=</span> <span class="st">"log(x2):x1"</span>, response <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, drop <span class="op">=</span> <span class="st">"log(x2):x1"</span>, response <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> ~1 + x1 + log(x2) + I(x1 * x2)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"variables")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> list(x1, log(x2), I(x1 * x2))</span>
@@ -333,8 +333,8 @@ a vector of strict term labels and a length-1 formula shorthand:</p><ul><li><p><
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"response")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,".Environment")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x64439e49ac28&gt;</span>
-<span class="r-in"><span><span class="va">fml</span> <span class="op">|&gt;</span> <span class="fu">filter_terms</span><span class="op">(</span>order <span class="op">=</span> <span class="fl">1</span>, response <span class="op">=</span> <span class="st">"yhat"</span>, intercept <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c867388540&gt;</span>
+<span class="r-in"><span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, order <span class="op">=</span> <span class="fl">1</span>, response <span class="op">=</span> <span class="st">"yhat"</span>, intercept <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> yhat ~ -1 + x1 + log(x2) + I(x1 * x2)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"variables")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> list(yhat, x1, log(x2), I(x1 * x2))</span>
@@ -353,7 +353,7 @@ a vector of strict term labels and a length-1 formula shorthand:</p><ul><li><p><
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"response")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,".Environment")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x64439e49ac28&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c867388540&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Order-invariant label matching</span></span></span>
 <span class="r-in"><span><span class="fu">match_labels</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x1"</span>, <span class="st">"log(x2):x1"</span>, <span class="st">"I(x2 * x1)"</span><span class="op">)</span>, <span class="va">fml</span>, nomatch <span class="op">=</span> <span class="st">"pass"</span><span class="op">)</span></span></span>
