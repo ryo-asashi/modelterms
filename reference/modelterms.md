@@ -280,7 +280,7 @@ filter_terms(fml, "log(x2):x1")
 #> attr(,"response")
 #> [1] 1
 #> attr(,".Environment")
-#> <environment: 0x61c867388540>
+#> <environment: 0x5e6007e69460>
 get_labels(filter_terms(fml, order = 1))
 #> [1] "x1"         "log(x2)"    "I(x1 * x2)"
 get_labels(filter_terms(fml, require = "x2", remove = "x1", raw = TRUE))
@@ -303,7 +303,7 @@ filter_terms(fml, drop = "log(x2):x1", response = FALSE)
 #> attr(,"response")
 #> [1] 0
 #> attr(,".Environment")
-#> <environment: 0x61c867388540>
+#> <environment: 0x5e6007e69460>
 filter_terms(fml, order = 1, response = "yhat", intercept = FALSE)
 #> yhat ~ -1 + x1 + log(x2) + I(x1 * x2)
 #> attr(,"variables")
@@ -323,7 +323,7 @@ filter_terms(fml, order = 1, response = "yhat", intercept = FALSE)
 #> attr(,"response")
 #> [1] 1
 #> attr(,".Environment")
-#> <environment: 0x61c867388540>
+#> <environment: 0x5e6007e69460>
 
 # Order-invariant label matching
 match_labels(c("x1", "log(x2):x1", "I(x2 * x1)"), fml, nomatch = "pass")

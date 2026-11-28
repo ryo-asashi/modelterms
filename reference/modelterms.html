@@ -310,7 +310,7 @@ to filter terms by interaction order or constituent variables.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"response")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,".Environment")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c867388540&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x5e6007e69460&gt;</span>
 <span class="r-in"><span><span class="fu">get_labels</span><span class="op">(</span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, order <span class="op">=</span> <span class="fl">1</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] "x1"         "log(x2)"    "I(x1 * x2)"</span>
 <span class="r-in"><span><span class="fu">get_labels</span><span class="op">(</span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, require <span class="op">=</span> <span class="st">"x2"</span>, remove <span class="op">=</span> <span class="st">"x1"</span>, raw <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span><span class="op">)</span></span></span>
@@ -333,7 +333,7 @@ to filter terms by interaction order or constituent variables.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"response")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 0</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,".Environment")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c867388540&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x5e6007e69460&gt;</span>
 <span class="r-in"><span><span class="fu">filter_terms</span><span class="op">(</span><span class="va">fml</span>, order <span class="op">=</span> <span class="fl">1</span>, response <span class="op">=</span> <span class="st">"yhat"</span>, intercept <span class="op">=</span> <span class="cn">FALSE</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> yhat ~ -1 + x1 + log(x2) + I(x1 * x2)</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"variables")</span>
@@ -353,7 +353,7 @@ to filter terms by interaction order or constituent variables.</p></li>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,"response")</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] 1</span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> attr(,".Environment")</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x61c867388540&gt;</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> &lt;environment: 0x5e6007e69460&gt;</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># Order-invariant label matching</span></span></span>
 <span class="r-in"><span><span class="fu">match_labels</span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"x1"</span>, <span class="st">"log(x2):x1"</span>, <span class="st">"I(x2 * x1)"</span><span class="op">)</span>, <span class="va">fml</span>, nomatch <span class="op">=</span> <span class="st">"pass"</span><span class="op">)</span></span></span>
