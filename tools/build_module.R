@@ -1,7 +1,9 @@
 # tools/build_module.R
+# Convert modelterms package R/ files into internal module file(s)
 
 src <- "R/modelterms.R"
-dst <- "module/modelterms.R"
+dst <- "module/modelterms-module.R"
+
 lines <- readLines(src, encoding = "UTF-8")
 
 # 1. @name modelterms -->> @noRd
@@ -12,10 +14,15 @@ lines <- lines[!grepl("^#' @(rdname modelterms|export)$", lines)]
 
 # 3. add header info
 header <- c(
-  "# Generated from R/modelterms.R -- do not edit by hand",
+  "# Generated from modelterms package -- do not edit by hand",
+  "# Source: https://github.com/ryo-asashi/modelterms",
   ""
 )
 
-dir.create(dirname(dst), showWarnings = FALSE, recursive = TRUE)
+out_dir <- dirname(dst)
+if (!dir.exists(out_dir)) {
+  dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+}
+
 writeLines(c(header, lines), dst, useBytes = TRUE)
 message("Updated: ", dst)
